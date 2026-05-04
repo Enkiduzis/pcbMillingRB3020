@@ -1,0 +1,42 @@
+{
+  "name": "mach3-pcb-autoleveller",
+  "version": "1.0.8",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "types": "index.d.ts",
+  "engines": {
+    "vscode": "^1.22.0"
+  },
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "delaunator": "^5.0.0",
+    "injection-js": "^2.4.0"
+  },
+  "moduleDirectories": [
+    "node_modules",
+    "src"
+  ],
+  "bin": {
+    "ger": "./ger.js",
+    "mod": "./mod.js",
+    "fixout": "./fixout.js",
+    "bed": "./bed.js",
+    "rpf": "./rpf.js",
+    "rpfmap": "./rpfmap.js",
+    "mapall": "./mapall.js"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.14.6",
+    "@babel/preset-env": "^7.14.7",
+    "eslint": "^7.28.0",
+    "eslint-config-defaults": "^9.0.0",
+    "jest": "^27.0.5",
+    "prettier": "^2.3.1"
+  }
+}

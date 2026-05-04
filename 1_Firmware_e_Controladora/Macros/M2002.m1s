@@ -1,0 +1,27 @@
+'====================================================
+' File location: C:\Mach3\macros\Mach3Mill\M2002.M1S
+' M2002 - POST PROBE ROUTINE
+' Function:
+' - Wait for G31 completion
+' - Read X,Y,Z from DRO
+' - Update variable #2002
+' - Append data to heightmap file
+'====================================================
+Const DELAY_START = 500
+Const DELAY_WAIT = 200
+Const HEIGHTMAP_FILE = "C:\Users\lrsbd\Documents\Nivelamento\mapadealturas.txt"
+Sleep(DELAY_START)
+While IsMoving()
+Sleep(DELAY_WAIT)
+Wend
+ProbeDone = Question("Finished G31 probing?")
+Dim x, y, z
+x = GetDro(0)
+y = GetDro(1)
+z = GetDro(2)
+SetVar(2000, x)
+SetVar(2001, y)
+SetVar(2002, z)
+Open HEIGHTMAP_FILE For Append As #1
+Write #1, x, y, z
+Close #1

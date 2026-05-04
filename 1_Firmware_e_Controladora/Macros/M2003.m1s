@@ -1,0 +1,22 @@
+'====================================================
+' File location: C:\Mach3\macros\Mach3Mill\M2003.M1S
+' M2003 - INITIALIZE HEIGHTMAP FILE
+' Function:
+' - Wait for axis stabilization
+' - Manual confirmation
+' - Reset variable #2002
+' - Create new heightmap file
+'====================================================
+Const DELAY_START = 500
+Const DELAY_WAIT = 200
+Const HEIGHTMAP_FILE = "C:\Users\lrsbd\Documents\Nivelamento\mapadealturas.txt"
+Sleep(DELAY_START)
+While IsMoving()
+Sleep(DELAY_WAIT)
+Wend
+FinishG31 = Question("Initialize new heightmap file?")
+SetVar(2000, GetDro(0))
+SetVar(2001, GetDro(1))
+SetVar(2002, GetDro(2))
+Open HEIGHTMAP_FILE For Output As #1
+Close #1

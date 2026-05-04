@@ -1,0 +1,14 @@
+'====================================================
+' File location: C:\Mach3\macros\Mach3Mill\M2001.M1S
+' M2001 - PRE PROBE ROUTINE
+' Function:
+' - Wait for axis stabilization
+' - Require user confirmation before G31
+'====================================================
+Const DELAY_START = 500
+Const DELAY_WAIT = 200
+Sleep(DELAY_START)
+While IsMoving()
+Sleep(DELAY_WAIT)
+Wend
+StartG31 = Question("Start G31 probing now?")
